@@ -46,7 +46,7 @@ Record a payment by cash, QRIS, bank transfer or card. **Pay later** keeps the b
 
 ## Set up Darcy Vet
 
-1. Double-click the Windows installer and open **Darcy Vet** from the Start menu. Everything you need is included. Windows may show a publisher warning because this preview is unsigned.
+1. Double-click the installer and select **Next**. Keep the suggested location or choose an empty folder you can write to. Leave the Desktop and Start menu shortcuts checked, then choose **Install**. Keep **Launch Darcy Vet** checked and click **Finish** to open the app. Windows may show a publisher warning because this preview is unsigned.
 2. Enter a fictional clinic name, choose a password and save the recovery code. The app starts in Indonesian. Open **Pengaturan → Bahasa & tampilan** to switch to English or dark mode.
 3. Set service prices and choose rupiah or US dollars before the first bill. Add the clinic details you want printed on receipts.
 
