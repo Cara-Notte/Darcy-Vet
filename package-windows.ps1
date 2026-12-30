@@ -28,3 +28,5 @@ $version = $jar.BaseName.Substring('darcy-veterinary-'.Length)
     --add-modules 'java.se,jdk.unsupported,jdk.crypto.ec,jdk.localedata,jdk.charsets,jdk.zipfs' `
     --win-per-user-install --win-menu --win-shortcut --win-upgrade-uuid '953fd9ea-2882-4d53-b5c4-87a8b8460401'
 if ($LASTEXITCODE) { throw 'Windows packaging failed' }
+# GitHub's latest-release download URL needs a stable asset name.
+Copy-Item -LiteralPath "build/installer/Darcy Vet-$version.msi" -Destination 'build/installer/Darcy-Vet-Windows-x64.msi' -Force

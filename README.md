@@ -1,48 +1,59 @@
 # Darcy Vet
 
-Darcy Vet is a Kotlin desktop app for a veterinary clinic that runs its front desk from one PC. A receptionist can book a visit, check in a walk-in, find the pet's history and take payment without switching apps.
+Darcy Vet helps a veterinary clinic manage appointments, medical records and payments on one Windows PC. It works in Indonesian and English, with light and dark themes.
 
-## Install on Windows (x64)
+[![Download Darcy Vet for Windows](screenshots/download-windows.svg)](https://github.com/Cara-Notte/Darcy-Vet/releases/latest/download/Darcy-Vet-Windows-x64.msi)
 
-Download **Darcy Vet-0.3.0.msi** from the repository's **Releases** section. Double-click the installer, then open **Darcy Vet** from the Desktop or Start menu. Java is included. This preview is unsigned, so Windows may show a publisher warning.
+Windows x64 · MSI installer · Java included · [Release notes](https://github.com/Cara-Notte/Darcy-Vet/releases/latest)
 
-Create a fictional clinic and a test password on first launch. The app starts in Indonesian and light mode. Change language and appearance in **Pengaturan**. The installed app keeps records and backups in `%LOCALAPPDATA%\Darcy Vet Portfolio\data`, separately from the program files.
+![Milo waiting for the vet on the daily schedule](screenshots/today-light.png)
 
-## From check-in to payment
+[![View in dark mode](screenshots/view-dark.svg)](screenshots/today-dark.png)
 
-I designed **Today** around one question. Who needs attention next? The amber card highlights the next pet and gives staff one action to take. Unfinished visits from earlier days stay visible.
+## Today’s schedule
 
-![Today in light mode with Milo waiting](screenshots/today-light.png)
-[View Today in dark mode](screenshots/today-dark.png)
+See who’s waiting and what each pet needs next. Milo has already checked in, so the amber card takes you straight to the vet’s notes. Unfinished visits from earlier days stay on the list.
 
-The visit follows the pet from arrival through notes and payment. Staff can skip notes, defer payment or close a visit without charge. A saved bill keeps its original prices even when the clinic updates its service list.
 
-![Payment step in dark mode with service choices and an itemized bill](screenshots/payment-dark.png)
+## Book a visit or check in a walk-in
 
-Both screens use fictional records from the [desktop gallery tests](src/test/kotlin/darcy/veterinary/presentation/desktop).
+Choose **New visit** and search by pet name, owner or phone number. If it’s their first visit, register the owner and pet right there. Pick one of 14 illustrated animals or enter another species, then choose a time and add the reason for the visit.
 
-## What I built
+| Register a new pet | Look up a returning patient |
+| --- | --- |
+| ![The Indonesian registration screen with 14 animal portraits and an option for other species](screenshots/new-pet.png) | ![Coco’s profile in dark mode showing an allergy, previous treatments and two unpaid bills](screenshots/pet-history.png) |
 
-- **Piksel interface** in Compose for Desktop, with Indonesian and English copy, light and dark themes, custom animal sprites and my Pomeranian artwork.
-- **Clinic workflows** for owner and pet search, appointments, medical notes, receipts and daily totals by payment method.
-- **Local storage** with SQLite migrations, automatic backups and restore. Kotlin services keep visit and billing rules separate from the UI.
-- **Tests** for business rules, database upgrades, recovery and desktop interactions. GitHub Actions runs the suite on Linux.
+Under **Owners & Pets**, each pet has a page for medical notes, visits and bills. If an owner brings in a different pet, you can switch between their animals without entering the owner’s details again.
 
-## Build from source
+## From the exam room to checkout
 
-Install JDK 17. From the project root, use the included Gradle wrapper. The first build needs internet access for dependencies.
+Allergy warnings stay visible as the visit moves from check-in to payment. Record the diagnosis, treatment and follow-up notes, or skip this step for a visit that only needs a bill.
 
-| Task | Windows PowerShell | macOS or Linux |
-| --- | --- | --- |
-| Launch desktop | `.\gradlew.bat runDesktop` | `sh gradlew runDesktop` |
-| Build and test | `.\gradlew.bat build` | `sh gradlew build` |
+![Milo’s visit with a penicillin allergy warning and fields for the vet’s notes](screenshots/visit-notes.png)
 
-Development runs use the ignored `data/` directory. To build the MSI on Windows, set `JAVA_HOME` to a 64-bit JDK 17 and run [package-windows.ps1](package-windows.ps1) in PowerShell. The script fetches WiX and writes the installer to `build/installer/`.
+Choose services from the clinic’s price list. You can adjust a quantity or price for this visit. Changing the price list later leaves saved bills intact.
 
-## Status
+![The service list and Milo’s itemized bill for a consultation and two vaccinations](screenshots/payment-dark.png)
 
-Portfolio snapshot of v0.3.0. The Windows installer is available for testing. Receipt printing still needs a physical printer test. Use fictional data only. The desktop password does not encrypt records or backups, and the developer CLI can access records without the desktop login.
+Record a payment by cash, QRIS, bank transfer or card. **Pay later** keeps the bill open on the pet’s page. You can also close a visit without charge.
 
-## Third-party materials
+## Receipts and daily totals
+
+| After payment | At the end of the day |
+| --- | --- |
+| ![Milo’s completed visit with a paid bill and the option to print a receipt](screenshots/paid-visit.png) | ![Daily report showing Rp 1,450,000 received across cash, QRIS and transfers](screenshots/daily-report.png) |
+| Print a receipt or undo a mistaken payment on the same day. | Check takings by payment method, count completed visits and see how many bills are still open. |
+
+## Set up Darcy Vet
+
+1. Double-click the Windows installer and open **Darcy Vet** from the Start menu. Everything you need is included. Windows may show a publisher warning because this preview is unsigned.
+2. Enter a fictional clinic name, choose a password and save the recovery code. The app starts in Indonesian. Open **Pengaturan → Bahasa & tampilan** to switch to English or dark mode.
+3. Set service prices and choose rupiah or US dollars before the first bill. Add the clinic details you want printed on receipts.
+
+Records stay on the PC. Darcy Vet makes daily backups and keeps up to 30 days of copies. You can choose a second location, such as a USB drive, and restore a backup from Settings.
+
+> **Preview for evaluation with fictional records only.** The password locks the desktop app. Records and backups are unencrypted, and the command-line tool can read them without the desktop login. Receipt printing still needs testing on a physical printer.
+
+## Credits
 
 [Jersey 20](src/main/resources/fonts/Jersey20-OFL.txt) and [Schibsted Grotesk](src/main/resources/fonts/SchibstedGrotesk-OFL.txt) are bundled under the SIL Open Font License. The [Gradle license and notices](third-party/gradle/) cover the build tooling. These licenses do not cover Darcy Vet's original code or artwork.

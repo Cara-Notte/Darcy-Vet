@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="204" height="42" viewBox="0 0 204 42" role="img" aria-label="View in dark mode">
+  <path fill="#f59e0b" d="M4 0H200V4H204V38H200V42H4V38H0V4H4Z"/>
+  <path fill="#202024" d="M5 2H199V6H202V34H199V38H5V34H2V6H5Z"/>
+  <path fill="#f59e0b" d="M20 10H26V13H23V22H26V25H35V28H32V31H20V28H17V25H14V16H17V13H20Z"/>
+  <text x="45" y="26" fill="#fff" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">View in dark mode</text>
+</svg>

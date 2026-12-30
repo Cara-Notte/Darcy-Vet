@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="306" height="52" viewBox="0 0 306 52" role="img" aria-label="Download for Windows">
+  <path fill="#101012" d="M4 4H302V8H306V48H302V52H4V48H0V8H4Z"/>
+  <path fill="#f59e0b" d="M4 0H302V4H306V44H302V48H4V44H0V4H4Z"/>
+  <g fill="#101012">
+    <path d="M28 11H34V23H40V26H37V29H34V32H28V29H25V26H22V23H28ZM19 31H23V35H39V31H43V39H19Z"/>
+    <text x="56" y="31" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="19">Download for Windows</text>
+  </g>
+</svg>
