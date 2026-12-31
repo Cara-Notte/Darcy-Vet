@@ -10,6 +10,7 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import darcy.veterinary.presentation.desktop.TestScreen
+import darcy.veterinary.presentation.desktop.theme.TextFamily
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -25,7 +26,7 @@ class ShortAlertTest {
         return TestScreen(300, 100) { measurer = rememberTextMeasurer() }.use {
             fun fitting(text: String): Int? {
                 val layout = measurer.measure(
-                    text, TextStyle(fontSize = 18.sp), maxLines = 2, constraints = Constraints(maxWidth = width)
+                    text, TextStyle(fontFamily = TextFamily, fontSize = 18.sp), maxLines = 2, constraints = Constraints(maxWidth = width)
                 )
                 return if (layout.hasVisualOverflow) layout.getLineEnd(layout.lineCount - 1, visibleEnd = true) else null
             }

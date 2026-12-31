@@ -22,6 +22,12 @@ jobs:
           java-version: 17
           cache: gradle
 
+      - name: Install fallback fonts for desktop rendering tests
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk fonts-noto-color-emoji
+          fc-cache -f
+
       - name: Normalize Gradle wrapper line endings
         run: python -c "from pathlib import Path; p = Path('gradlew'); p.write_bytes(p.read_bytes().replace(b'\\r\\n', b'\\n'))"
 

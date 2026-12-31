@@ -11,6 +11,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.platform.Font
 import androidx.compose.ui.unit.sp
 import darcy.veterinary.infrastructure.diagnostics.Errors
+import java.nio.ByteBuffer
 import org.jetbrains.skia.Data
 import org.jetbrains.skia.FontMgr
 
@@ -45,9 +46,25 @@ private fun resource(path: String): ByteArray? = try {
     null
 }
 
-/** What [family] makes of the file, or the typeface of Windows when it is missing or can't be read. */
+// Some native font loaders can draw a glyph even when the rest of a TTF is truncated.
+// Check every table in the big-endian sfnt directory before handing the font to Skia.
+private fun hasCompleteTables(bytes: ByteArray): Boolean {
+    if (bytes.size < 12) return false
+    val font = ByteBuffer.wrap(bytes)
+    val count = font.getShort(4).toInt() and 0xffff
+    if (count == 0 || 12 + count * 16 > bytes.size) return false
+    return (0 until count).all { index ->
+        val entry = 12 + index * 16
+        val offset = font.getInt(entry + 8)
+        val length = font.getInt(entry + 12)
+        offset in 0..bytes.size && length in 0..(bytes.size - offset)
+    }
+}
+
+/** Use the system font when the bundled typeface is missing or unreadable. */
 internal fun shippedFamily(bytes: ByteArray?, family: (ByteArray) -> FontFamily): FontFamily = try {
     checkNotNull(bytes) { "A typeface is missing" }
+    check(hasCompleteTables(bytes)) { "Incomplete font tables" }
     // Asked here, as Compose would only find out while drawing, and then stop the app.
     val typeface = Data.makeFromBytes(bytes).use { FontMgr.default.makeFromData(it) }
     check(typeface != null && typeface.use { it.getUTF32Glyph('A'.code) } != 0.toShort()) { "A typeface can't be read" }
