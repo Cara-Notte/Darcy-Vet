@@ -39,8 +39,10 @@ tasks.processResources {
 
 tasks.test {
     useJUnitPlatform()
-    // Test classes share nothing, and most of the suite's time is drawing screens.
-    maxParallelForks = (Runtime.getRuntime().availableProcessors() / 2).coerceIn(1, 4)
+    // Gallery tests compare full-resolution frames and also allocate native Skia surfaces.
+    maxHeapSize = "1536m"
+    forkEvery = 30L // Release accumulated rendering state between batches of test classes.
+    maxParallelForks = (Runtime.getRuntime().availableProcessors() / 2).coerceIn(1, 2)
 }
 
 // Passes -Ddarcy.data.dir on to the app, which otherwise uses the data folder.
